@@ -1,0 +1,64 @@
+<section class="hero">
+  <div class="hero__media" style="--pos:{{heroPos}}">{{{heroPicture}}}</div>
+  <div class="hero__text">
+    <p class="eyebrow">{{serviceArea}}</p>
+    <h1>{{h1}}</h1>
+    <p class="lede">{{lede}}</p>
+    <div class="cta-wrap">{{{heroCta}}}</div>
+    {{{composer}}}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>{{servicesTitle}}</h2>
+      {{#if servicesText}}<p class="lede">{{servicesText}}</p>{{/if}}
+    </div>
+    <ul class="srows">{{{serviceRows}}}</ul>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="sec-head">
+      {{#if matGlossTitle}}<h2>{{matGlossTitle}}</h2>{{/if}}
+      {{#if glossText}}<p class="lede">{{glossText}}</p>{{/if}}
+    </div>
+    <div class="surface surface--mat surface--wide">
+      <div class="ph" style="--pos:{{matPos}}">{{{matPicture}}}</div>
+      <div class="surface__body">
+        <h3>{{matTitle}}</h3>
+        {{#if matText}}<p>{{matText}}</p>{{/if}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head"><h2>{{portfolioTitle}}</h2></div>
+    <div class="pick">{{{pick}}}</div>
+    <p class="section-more"><a class="link-arrow" href="/portfolyo/">{{allWorksLabel}}<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+{{{grainStrip}}}
+
+{{{processBlock}}}
+
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>{{visitTitle}}</h2>
+      <p class="lede">{{visitText}}</p>
+    </div>
+    <div class="visit">
+      <div class="visit__info">
+        {{{nap}}}
+        <div class="cta-pair">{{{directionsLink}}}{{{openMapLink}}}{{{requestLocation}}}</div>
+      </div>
+      {{{mapBox}}}
+    </div>
+  </div>
+</section>

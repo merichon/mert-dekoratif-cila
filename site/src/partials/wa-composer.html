@@ -1,0 +1,12 @@
+<div class="composer js-only" data-composer data-template="{{template}}" data-what-default="{{whatDefault}}" data-finish-default="{{finishDefault}}" data-base-label="{{buttonLabel}}" data-send-label="{{sendLabel}}" data-default-msg="{{defaultMsg}}">
+  <p class="composer__title">{{title}}</p>
+  <div class="composer__group" role="group" aria-labelledby="cmp-what">
+    <span class="label" id="cmp-what">{{whatLabel}}</span>
+    <div class="chips" data-group="what">{{{whatChips}}}</div>
+  </div>
+  <div class="composer__group" role="group" aria-labelledby="cmp-finish">
+    <span class="label" id="cmp-finish">{{finishLabel}}</span>
+    <div class="chips" data-group="finish">{{{finishChips}}}</div>
+  </div>
+  <p class="composer__preview" data-preview aria-live="polite"></p>
+</div>

@@ -1,0 +1,98 @@
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "HomeAndConstructionBusiness",
+    "LocalBusiness"
+  ],
+  "@id": "https://www.mertdekoratifcila.com/#business",
+  "name": "Mert Dekoratif Cila Atölyesi",
+  "url": "https://www.mertdekoratifcila.com/",
+  "description": "Buca / İzmir'de lake cila, ahşap cila ve doğal vernik, mobilya boyama ve yenileme, özel renk, patina ve varak yapan atölye.",
+  "image": "https://www.mertdekoratifcila.com/img/ceviz-masa-1200.webp",
+  "logo": "https://www.mertdekoratifcila.com/android-chrome-512x512.png",
+  "telephone": [
+    "+905301360896",
+    "+905397928785"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Seyhan Mah. 641/1 Sk. No: 36",
+    "addressLocality": "Buca",
+    "addressRegion": "İzmir",
+    "addressCountry": "TR",
+    "postalCode": "35380"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 38.3716406,
+    "longitude": 27.1391415
+  },
+  "hasMap": "https://maps.google.com/?q=38.3716406,27.1391415",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+      ],
+      "opens": "08:30",
+      "closes": "19:30"
+    }
+  ],
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "İzmir"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Buca, İzmir"
+    }
+  ],
+  "knowsLanguage": "tr",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Hizmetler",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Lake cila (ipek mat ve high gloss)",
+          "url": "https://www.mertdekoratifcila.com/hizmetler/lake-cila/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Ahşap cila ve doğal vernik",
+          "url": "https://www.mertdekoratifcila.com/hizmetler/ahsap-cila-vernik/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Mobilya boyama ve yenileme",
+          "url": "https://www.mertdekoratifcila.com/hizmetler/mobilya-boyama-yenileme/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Özel renk, patina ve varak",
+          "url": "https://www.mertdekoratifcila.com/hizmetler/ozel-renk-patina-varak/"
+        }
+      }
+    ]
+  },
+  "sameAs": [
+    "https://www.instagram.com/mertdekoratifcila/"
+  ]
+}

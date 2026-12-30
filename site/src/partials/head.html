@@ -1,0 +1,45 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{#if noindex}}<meta name="robots" content="noindex, follow">{{/if}}
+{{#if canonical}}<link rel="canonical" href="{{canonical}}">{{/if}}
+<meta name="theme-color" content="#2A1D15">
+<meta name="google-site-verification" content="7ymcZYcZyRPby70pfr_lEhDDhe4c0j5UyBlsGeup0IA">
+<script>document.documentElement.className += ' js';</script>
+
+<!-- Consent Mode v2: varsayilan reddedilmis. Onayi sitenin kendi bildirimi (main.js) gunceller; gtag.js yalnizca istatistik izninden sonra yuklenir. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+gtag('set', 'ads_data_redaction', true);
+gtag('js', new Date());
+gtag('config', 'G-TV3BQZGJXH');
+</script>
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="{{siteName}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+{{#if canonical}}<meta property="og:url" content="{{canonical}}">{{/if}}
+<meta property="og:image" content="{{ogImage}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/fonts/hanken-grotesk-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bodoni-moda-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{cssUrl}}">
+{{{preload}}}
+{{{jsonld}}}

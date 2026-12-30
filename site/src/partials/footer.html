@@ -1,0 +1,27 @@
+<footer class="site-footer koyu-panel" data-footer>
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <p class="brand">Mert</p>
+        <address class="nap" style="margin-top:var(--s-3)">
+          <p class="nap__name">{{siteName}}</p>
+          <p>{{addressLine}}</p>
+          <p>{{{phonesHtml}}}</p>
+          <p>{{hours}}</p>
+        </address>
+      </div>
+      <nav aria-label="{{ui.footerNav}}">
+        <h2>{{ui.pages}}</h2>
+        <ul>{{{footerNav}}}</ul>
+      </nav>
+      <nav aria-label="{{ui.servicesNav}}">
+        <h2>{{ui.services}}</h2>
+        <ul>{{{footerServices}}}</ul>
+      </nav>
+    </div>
+    <div class="site-footer__base">
+      <p>© {{year}} {{siteName}}</p>
+      <p>{{{footerLinks}}}</p>
+    </div>
+  </div>
+</footer>

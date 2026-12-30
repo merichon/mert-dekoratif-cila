@@ -1,0 +1,109 @@
+{
+  "name": "Mert Dekoratif Cila Atölyesi",
+  "shortName": "Mert Dekoratif Cila",
+  "url": "https://www.mertdekoratifcila.com",
+  "phones": [
+    {
+      "display": "0530 136 08 96",
+      "e164": "+905301360896"
+    },
+    {
+      "display": "0539 792 87 85",
+      "e164": "+905397928785"
+    }
+  ],
+  "whatsapp": "905301360896",
+  "address": {
+    "street": "Seyhan Mah. 641/1 Sk. No: 36",
+    "district": "Buca",
+    "city": "İzmir"
+  },
+  "geo": {
+    "lat": 38.3716406,
+    "lng": 27.1391415
+  },
+  "hours": "Pazartesi–Cumartesi 08:30–19:30",
+  "serviceArea": "Buca / İzmir ve çevresi",
+  "instagram": "https://www.instagram.com/mertdekoratifcila/",
+  "email": "",
+  "nav": [
+    {
+      "label": "Hizmetler",
+      "href": "/hizmetler/"
+    },
+    {
+      "label": "Portföy",
+      "href": "/portfolyo/"
+    },
+    {
+      "label": "Hakkımızda",
+      "href": "/hakkimizda/"
+    },
+    {
+      "label": "İletişim",
+      "href": "/iletisim/"
+    }
+  ],
+  "waDefault": "Merhaba, mobilyam için teklif almak istiyorum. Fotoğrafını göndereceğim.",
+  "composer": {
+    "title": "Teklif mesajınızı hazırlayın",
+    "whatLabel": "Ne yaptıracaksınız?",
+    "finishLabel": "Hangi yüzey?",
+    "buttonLabel": "WhatsApp'tan fotoğraf gönderin",
+    "template": "Merhaba, {what} için teklif almak istiyorum. {finish} Fotoğraf göndereceğim.",
+    "whatDefault": "mobilyam",
+    "finishDefault": "Yüzey konusunda fikrinizi de almak istiyorum.",
+    "what": [
+      {
+        "label": "Mutfak dolabı",
+        "text": "mutfak dolabım"
+      },
+      {
+        "label": "Masa",
+        "text": "masam"
+      },
+      {
+        "label": "Kapı, dolap kapağı",
+        "text": "kapı ve dolap kapaklarım"
+      },
+      {
+        "label": "Klasik mobilya",
+        "text": "klasik mobilyam"
+      },
+      {
+        "label": "Diğer",
+        "text": "mobilyam"
+      }
+    ],
+    "finish": [
+      {
+        "label": "İpek mat",
+        "text": "İpek mat lake düşünüyorum."
+      },
+      {
+        "label": "High gloss",
+        "text": "High gloss lake düşünüyorum."
+      },
+      {
+        "label": "Doğal ahşap",
+        "text": "Doğal ahşap cila düşünüyorum."
+      },
+      {
+        "label": "Emin değilim",
+        "text": "Hangi yüzeyin uygun olduğunu sizinle konuşmak istiyorum."
+      }
+    ]
+  },
+  "labels": {
+    "call": "Ara",
+    "whatsapp": "WhatsApp'tan yazın",
+    "directions": "Yol tarifi al",
+    "requestLocation": "Konum iste",
+    "requestLocationMessage": "Merhaba, atölyenizin konumunu gönderir misiniz?",
+    "showMap": "Haritayı göster",
+    "similar": "Benzerini istiyorum",
+    "allWorks": "Tüm işler",
+    "skip": "İçeriğe geç",
+    "cookiePolicy": "Çerez politikası"
+  }
+}

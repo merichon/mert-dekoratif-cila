@@ -1,0 +1,43 @@
+[
+  {
+    "image": "ceviz-masa",
+    "title": "Ceviz masalar, doğal ipek cila",
+    "finish": "Doğal ipek cila",
+    "service": "ahsap-cila-vernik",
+    "alt": "Boya kabininde sıralı duran ceviz masalar, cilalı yüzeyde ahşap damarı görünüyor",
+    "wa_message": "Merhaba, ceviz masalarınıza benzer bir cila işi yaptırmak istiyorum."
+  },
+  {
+    "image": "mutfak-dolabi",
+    "title": "Mutfak dolabı, beyaz lake",
+    "finish": "İpek mat lake",
+    "service": "lake-cila",
+    "alt": "Beyaz ipek mat lake kaplı mutfak dolabı, üst dolap sırası",
+    "wa_message": "Merhaba, beyaz lake mutfak dolabınıza benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "panjur-lake",
+    "title": "Panjur kapaklı dolap ve banyo dolabı",
+    "finish": "İpek mat lake",
+    "service": "lake-cila",
+    "alt": "Bej ve vizon tonunda panjur kapaklı dolap ile banyo dolabı",
+    "wa_message": "Merhaba, panjur kapaklı lake dolap işinize benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "yesil-lake-konsol",
+    "title": "Zeytin yeşili lake konsol, ceviz tabla",
+    "finish": "Zeytin yeşili lake",
+    "service": "ozel-renk-patina-varak",
+    "alt": "Boya kabininde zeytin yeşili lake konsol, üstünde ceviz tabla",
+    "wa_message": "Merhaba, zeytin yeşili lake konsol işinize benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "klasik-kanepe",
+    "title": "Klasik mobilya, oymalı ahşap iskelet",
+    "finish": "",
+    "todo": "[DOLDUR: kanepe iskeletine uygulanan iş, patina/varak mı iskelet cilası mı]",
+    "service": "mobilya-boyama-yenileme",
+    "alt": "Oymalı ahşap iskeletli klasik kanepe",
+    "wa_message": "Merhaba, oymalı ahşap iskeletli klasik kanepe işinize benzer bir iş yaptırmak istiyorum."
+  }
+]

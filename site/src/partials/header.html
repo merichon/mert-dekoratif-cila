@@ -1,0 +1,12 @@
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="wordmark" href="/"><span class="wordmark__name">Mert</span><span class="wordmark__tag">Dekoratif Cila Atölyesi</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg class="ico" data-i-menu aria-hidden="true" focusable="false"><use href="#i-menu"/></svg>
+      <svg class="ico" data-i-close aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+      <span class="sr">{{ui.menu}}</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="{{ui.mainNav}}"><ul>{{{navItems}}}</ul></nav>
+    <a class="site-header__tel" href="tel:{{phone1.e164}}" data-phone><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>{{phone1.display}}</a>
+  </div>
+</header>

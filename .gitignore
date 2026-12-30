@@ -1,0 +1,15 @@
+site/dist/
+node_modules/
+.vercel/
+.env*
+.claude/settings.local.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+site/dist-variants
+
+docs/
+.claude/
+_live/

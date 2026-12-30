@@ -1,0 +1,59 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1rem; }
+body {
+  margin: 0; background: var(--ipek); color: var(--murekkep);
+  font: 400 var(--fs-body)/var(--lh) var(--font-body);
+  -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
+}
+@media (max-width: 47.99em) { body { padding-bottom: var(--bar-h); } }
+img, picture, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: var(--ceviz); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--ceviz-acik); text-decoration-thickness: 2px; }
+button { font: inherit; color: inherit; }
+main:focus { outline: none; }
+
+:focus-visible { outline: 2px solid var(--ceviz); outline-offset: 2px; }
+.koyu-panel :focus-visible, .site-footer :focus-visible, .on-lake :focus-visible { outline-color: var(--pirinc); }
+
+h1, h2 { font-family: var(--font-head); font-weight: 600; font-optical-sizing: auto; letter-spacing: -.01em; }
+h1 { font-size: var(--fs-h1); line-height: 1.1; padding-top: .08em; text-wrap: balance; }
+h2 { font-size: var(--fs-h2); line-height: 1.12; text-wrap: balance; }
+h3 { font-family: var(--font-body); font-weight: 600; font-size: var(--fs-h3); line-height: 1.25; }
+h1 em, h2 em { font-style: italic; font-weight: 500; }
+
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip {
+  position: absolute; left: var(--s-4); top: -4rem; z-index: 100; padding: .75rem 1rem;
+  background: var(--koyu); color: var(--ipek); border-radius: var(--r); text-decoration: none; font-weight: 600;
+}
+.skip:focus { top: var(--s-4); outline-color: var(--pirinc); }
+
+.wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--s-8); }
+.section--tint { background: var(--ipek-koyu); }
+@media (min-width: 64em) { .section { padding-block: var(--s-9); } }
+
+.label, .eyebrow {
+  font: 600 var(--fs-label)/1.3 var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: var(--murekkep-soluk);
+}
+.on-lake .label, .eyebrow { color: var(--vurgu-text); }
+.koyu-panel .label, .koyu-panel .eyebrow { color: var(--pirinc); }
+.tnum { font-variant-numeric: tabular-nums; }
+
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: var(--s-4); }
+.prose h2 { margin-top: var(--s-7); }
+.prose h3 { margin-top: var(--s-5); }
+.prose ul { list-style: none; display: grid; gap: var(--s-2); }
+.prose ul li { padding-left: 1.25rem; position: relative; }
+.prose ul li::before { content: ""; position: absolute; left: 0; top: .72em; width: .5rem; height: 1px; background: var(--ceviz); }
+.lede { font-size: 1.1875rem; line-height: 1.55; color: var(--murekkep-soluk); max-width: 52ch; text-wrap: pretty; }
+
+.ico { width: 1.25rem; height: 1.25rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
