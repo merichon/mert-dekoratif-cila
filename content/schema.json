@@ -7,8 +7,12 @@
   "@id": "https://www.mertdekoratifcila.com/#business",
   "name": "Mert Dekoratif Cila Atölyesi",
   "url": "https://www.mertdekoratifcila.com/",
-  "description": "Buca / İzmir'de lake cila, ahşap cila ve doğal vernik, mobilya boyama ve yenileme, özel renk, patina ve varak yapan atölye.",
-  "image": "https://www.mertdekoratifcila.com/img/ceviz-masa-1200.webp",
+  "description": "Buca / İzmir'de lake cila, ahşap cila ve doğal vernik, mobilya boyama ve yenileme, özel renk, patina ve varak yapan; ölçüye göre mobilyayı boyayıp teslim eden atölye.",
+  "image": [
+    "https://www.mertdekoratifcila.com/img/og-beyaz-lake-mutfak.jpg",
+    "https://www.mertdekoratifcila.com/img/og-high-gloss-ceviz-masa.jpg",
+    "https://www.mertdekoratifcila.com/img/og-petrol-patina-konsol.jpg"
+  ],
   "logo": "https://www.mertdekoratifcila.com/android-chrome-512x512.png",
   "telephone": [
     "+905301360896",
@@ -36,11 +40,18 @@
         "Tuesday",
         "Wednesday",
         "Thursday",
-        "Friday",
-        "Saturday"
+        "Friday"
       ],
       "opens": "08:30",
       "closes": "19:30"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Saturday"
+      ],
+      "opens": "08:30",
+      "closes": "14:00"
     }
   ],
   "areaServed": [
@@ -88,6 +99,14 @@
           "@type": "Service",
           "name": "Özel renk, patina ve varak",
           "url": "https://www.mertdekoratifcila.com/hizmetler/ozel-renk-patina-varak/"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Ölçüye göre mobilya",
+          "url": "https://www.mertdekoratifcila.com/hizmetler/olcuye-gore-mobilya/"
         }
       }
     ]

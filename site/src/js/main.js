@@ -1,4 +1,4 @@
-/* mertdekoratifcila.com: tek dosya, modul degil. Menu, mesaj hazirlayici, parlaklik ornegi, dialog, harita, mobil cubuk, GA4 olaylari. */
+/* mertdekoratifcila.com: tek dosya, modul degil. Video, menu, mesaj hazirlayici, dialog, harita, mobil cubuk, GA4 olaylari. */
 (function () {
   'use strict';
   var doc = document;
@@ -9,10 +9,33 @@
   /* ---- GA4 olaylari (istatistik izni yoksa gtag.js yuklenmez, veri gitmez) ---- */
   doc.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-wa], a[data-phone]');
-    if (!a || typeof window.gtag !== 'function') return;
+    if (!a || typeof window.gtag !== 'function' || !(window.CookieConsent && window.CookieConsent.acceptedCategory('analytics'))) return;
     var service = a.getAttribute('data-service') || doc.body.getAttribute('data-service') || '';
     window.gtag('event', a.hasAttribute('data-wa') ? 'whatsapp_click' : 'phone_click', { service: service });
   });
+
+  /* ---- Acilis: telefonda video, genis ekranda gecisli fotograflar; tek dugme ikisini de durdurur ---- */
+  var video = $('[data-video]'), vbtn = $('[data-video-toggle]'), ghero = $('.ghero');
+  if (video && vbtn && ghero) {
+    var wide = window.matchMedia('(min-width: 64em)');
+    var paused = reduce;
+    var apply = function () {
+      ghero.classList.toggle('is-paused', paused);
+      vbtn.textContent = paused ? 'Hareketi başlat' : 'Hareketi durdur';
+      vbtn.setAttribute('aria-pressed', String(paused));
+      var go = function (v, on) { if (!on) { v.pause(); return; } var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+      go(video, !paused && !wide.matches);
+      $$('[data-col-src]').forEach(function (v) {
+        var r = v.parentElement.getBoundingClientRect();
+        if (wide.matches && !paused && !v.getAttribute('src') && r.left + r.width / 2 >= 0) v.src = v.getAttribute('data-col-src');
+        go(v, wide.matches && !paused && !!v.getAttribute('src'));
+      });
+    };
+    if (reduce) video.removeAttribute('autoplay');
+    apply();
+    vbtn.addEventListener('click', function () { paused = !paused; apply(); });
+    if (wide.addEventListener) wide.addEventListener('change', apply);
+  }
 
   /* ---- Menu ---- */
   var toggle = $('.nav-toggle'), nav = $('#site-nav');
@@ -28,7 +51,7 @@
     doc.addEventListener('click', function (e) {
       if (toggle.getAttribute('aria-expanded') === 'true' && !nav.contains(e.target) && !toggle.contains(e.target)) setNav(false);
     });
-    var mq = window.matchMedia('(min-width: 48em)');
+    var mq = window.matchMedia('(min-width: 64em)');
     var onMq = function () { if (mq.matches) setNav(false); };
     if (mq.addEventListener) mq.addEventListener('change', onMq);
   }
@@ -93,6 +116,7 @@
   var allowed = function (c) { return !!(CC && CC.acceptedCategory(c)); };
   var applyConsent = function () {
     var a = allowed('analytics');
+    window['ga-disable-' + GA_ID] = !a;
     if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: a ? 'granted' : 'denied' });
     if (a && !gaLoaded) {
       gaLoaded = true;
@@ -102,7 +126,7 @@
   };
   if (CC) CC.run({
     guiOptions: {
-      consentModal: { layout: 'box', position: 'bottom left', equalWeightButtons: true, flipButtons: false },
+      consentModal: { layout: window.matchMedia('(max-width: 47.99em)').matches ? 'bar inline' : 'box', position: window.matchMedia('(max-width: 47.99em)').matches ? 'bottom' : 'bottom left', equalWeightButtons: true, flipButtons: false },
       preferencesModal: { layout: 'box', equalWeightButtons: true, flipButtons: false }
     },
     categories: {

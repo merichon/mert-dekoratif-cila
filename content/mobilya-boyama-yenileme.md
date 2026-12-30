@@ -2,12 +2,14 @@
 slug: /hizmetler/mobilya-boyama-yenileme/
 type: service
 title: Buca Mobilya Boyama ve Yenileme | Mert Dekoratif Cila
-description: Eski, çizilmiş ya da yıpranmış mobilyanızı Buca'daki atölyemizde komple zımparalayıp yeniden boyuyoruz. Fotoğraf gönderin, İzmir için teklif alın.
+description: Eski, çizilmiş ya da yıpranmış mobilyanızı Buca'daki atölyemizde hazırlayıp yeniden boyuyoruz. Fotoğraf gönderin, İzmir için teklif alın.
 h1: Mobilya boyama ve yenileme
-lede: Eski, çizilmiş ya da rengi solmuş mobilyanızı komple zımparalayıp yeniden boyuyoruz. Atölyemiz Buca'da.
+lede: Eski, çizilmiş ya da rengi solmuş mobilyanızı hazırlayıp yeniden boyuyoruz. Düz yüzeyleri zımparalıyor, oymaları elle çalışıyoruz. Atölyemiz Buca'da.
 wa_message: Merhaba, eski mobilyamı boyatmak ve yenilemek istiyorum. Fotoğrafını göndereceğim.
-image: klasik-kanepe
-image_alt: Oymalı ahşap iskeletli klasik kanepe
+image: yesil-lake-tv-unitesi
+image_alt: Yeşil lake TV ünitesi, atölyede
+tile_title: Mobilya boyama ve yenileme
+tile_text: Eski mobilyanın rengi, kaplaması ya da yüzeyi yıprandıysa.
 order: 5
 ---
 ## Nerelere uygulanır
@@ -20,12 +22,16 @@ order: 5
 
 ## Boyama, lake ya da cila
 
-Rengi değiştirmek istiyorsanız genellikle boyama ya da lake gerekir. Rengi seviyor, yalnızca yüzeyi yenilemek istiyorsanız cila yeterli olabilir. Fotoğrafa bakınca hangisini önerdiğimizi söyleriz. Ayrıntı için [lake cila](/hizmetler/lake-cila/) ve [ahşap cila](/hizmetler/ahsap-cila-vernik/) sayfalarına bakabilirsiniz.
+Rengi değiştirmek istiyorsanız genellikle boyama ya da lake gerekir. Rengi seviyor, yalnızca yüzeyi yenilemek istiyorsanız cila yeterli olabilir. Fotoğrafa bakınca hangisini önerdiğimizi söyleriz. Ayrıntı için [lake cila](/hizmetler/lake-cila/) ve [ahşap cila](/hizmetler/ahsap-cila-vernik/) sayfalarına bakabilirsiniz. Parçanızın yenilemeye değip değmediğini merak ediyorsanız [eski mobilya boyanır mı](/rehber/eski-mobilya-boyanir-mi/) yazısını okuyun.
+
+## Restorasyon
+
+Eski mobilyada restorasyon da yapıyoruz. Fotoğraf gönderin, neye ihtiyacı olduğuna bakalım.
 
 ## Nasıl çalışıyoruz
 
 1. Fotoğrafı gönderirsiniz, yüzeyin durumuna bakıp teklifimizi söyleriz.
-2. Sökülebilen parçaları çıkarıp eski katı zımparalıyoruz.
+2. Sökülebilen parçaları çıkarıp eski katı zımparalıyoruz. Oymalı kısımları elle, deseni bozmadan hazırlıyoruz.
 3. Çatlak ve oyukları doldurup astarı uyguluyoruz.
 4. Son kat: seçtiğiniz renk ve yüzeyle boya ya da lake.
 
@@ -35,7 +41,7 @@ Süre ve kat sayısı eşyaya göre değişir. Fotoğrafa bakmadan rakam vermiyo
 
 ### Kumaş kaplı kısımlara dokunuyor musunuz?
 
-[DOLDUR: döşeme ve kumaş işleri yapılıyor mu, yapılmıyorsa yalnızca ahşap kısımlarla mı sınırlı]
+Evet. Ahşap kısımları boyarken kumaş değişimi ve döşeme işini de üstleniyoruz. Kumaş kalacaksa boyadan önce koruyoruz.
 
 ### Eski kaplamayı kaldırmak gerekir mi?
 
@@ -43,16 +49,18 @@ Kabaran ya da dökülen kaplamayı temizlemek gerekir. Sağlam duran kaplamada d
 
 ### Ne kadar sürer?
 
-Eşyanın büyüklüğüne ve eski katın durumuna göre değişir. Fotoğrafa bakınca kaç gün süreceğini de söyleriz.
-
-[DOLDUR: ortalama teslim süresi]
+Çoğu işi 15 ile 20 iş günü içinde teslim ediyoruz. Kesin süreyi eşyanın büyüklüğüne ve eski katın durumuna göre, fotoğrafa bakınca söyleriz.
 
 ### Ne kadar tutar?
 
 Fiyat eşyanın ölçüsüne ve durumuna bağlı. Yanlış rakam vermemek için fotoğrafa bakmadan fiyat söylemiyoruz.
 
+### İşten sonra bir sorun çıkarsa?
+
+Bize haber verin, gelip bakarız. Bizden kaynaklanan bir kusur varsa ücretsiz düzeltiriz.
+
 ### Evime gelip yapıyor musunuz?
 
-[DOLDUR: yerinde uygulama veya nakliye yapılıyor mu?]
+Hayır, boyamayı evde yapmıyoruz. Eşyayı evinizden söküp alıyor, Buca'daki atölyemizde boyuyor, bitince geri getirip takıyoruz. Evinizde toz ve boya kokusu olmaz.
 
-Boyamayı Buca'daki atölyemizde yapıyoruz. Evinizde toz ve boya kokusu olmaz. Eşyanın atölyeye nasıl geleceğini WhatsApp'ta birlikte konuşuruz.
+[DOLDUR: teslimat bölgesi ve ücreti]

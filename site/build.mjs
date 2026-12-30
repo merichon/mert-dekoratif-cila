@@ -107,10 +107,10 @@ function faqHtml(blocks) {
     if (b.t === 'h3') { open = { q: b.text, a: [] }; out.push(open); }
     else if (open) open.a.push(b);
   }
-  return `<div class="faq">${out.map((d) => `<details><summary>${inline(d.q)}</summary><div class="faq__a">${blocksHtml(d.a)}</div></details>`).join('')}</div>`;
+  const full = out.filter((d) => d.a.length);
+  out.filter((d) => !d.a.length).forEach((d) => warn('SSS', `cevabi bos soru yayinlanmadi: ${d.q}`));
+  return `<div class="faq">${full.map((d) => `<details><summary>${inline(d.q)}</summary><div class="faq__a">${blocksHtml(d.a)}</div></details>`).join('')}</div>`;
 }
-const proseSection = (s) => `<h2>${inline(s.title)}</h2>\n${blocksHtml(s.blocks)}`;
-const proseWrap = (secs, cls = '') => secs.length ? `<section class="section section--prose ${cls}"><div class="wrap"><div class="prose">${secs.map(proseSection).join('\n')}</div></div></section>` : '';
 
 // ---------------------------------------------------------------- icerik
 const site = JSON.parse(read(join(CONTENT, 'site.json')));
@@ -165,7 +165,7 @@ const servicePages = byType('service').sort((a, b) => a.order - b.order);
 const serviceByKey = Object.fromEntries(servicePages.map((p) => [p.key, p]));
 
 // ---------------------------------------------------------------- gorsel yardimcilari
-const POS = { 'ceviz-masa': '60% 60%', 'mutfak-dolabi': '50% 45%', 'panjur-lake': '25% 50%', 'yesil-lake-konsol': '50% 55%', 'klasik-kanepe': '50% 45%' };
+const POS = { 'petrol-patina-konsol': '50% 55%', 'high-gloss-ceviz-masa': '50% 60%', 'yesil-lake-tv-unitesi': '50% 62%', 'beyaz-lake-mutfak': '50% 38%', 'beyaz-lake-gardirop': '50% 45%', 'ceviz-masa': '60% 60%', 'mutfak-dolabi': '50% 45%', 'panjur-lake': '25% 50%', 'yesil-lake-konsol': '50% 55%', 'klasik-kanepe': '50% 45%' };
 const pos = (k) => POS[k] || '50% 50%';
 function imgKey(k, where) {
   if (!MANI[k] || !MANI[k].widths) { warn(where, `gorsel anahtari yok: ${k}`); return 'ceviz-masa'; }
@@ -179,6 +179,8 @@ function picture(key, { sizes = '100vw', alt = '', lazy = true, priority = false
   const attrs = priority ? 'fetchpriority="high" decoding="async"' : `${lazy ? 'loading="lazy" ' : ''}decoding="async"`;
   return `<picture><source type="image/avif" srcset="${srcset(key, 'avif')}" sizes="${sizes}"><source type="image/webp" srcset="${srcset(key, 'webp')}" sizes="${sizes}"><img src="/img/${key}-${mid}.webp" width="${m.w}" height="${m.h}" alt="${esc(alt)}" ${attrs}></picture>`;
 }
+// fotograf karosu ve secki karesi
+const tile = ({ url, image, alt, title, text, sizes = '(min-width: 48em) 50vw, 100vw' }, where) => `<a class="gtile" href="${url}" style="--pos:${pos(image)}">${picture(image, { sizes, alt, where })}<span class="gtile__ov"><span class="gtile__name">${title}</span><span class="gtile__text">${esc(text)}</span><span class="gtile__see">İncele</span></span></a>`;
 const fullWebp = (key) => { const ws = MANI[key].widths.filter((w) => w <= 1200); return `/img/${key}-${ws[ws.length - 1]}.webp`; };
 
 // ---------------------------------------------------------------- global baglam
@@ -194,31 +196,10 @@ const mapBox = `<div class="map-box" data-map><div class="map-box__ph" data-map-
 const ctaWa = ({ message, label, variant = 'primary', service = '', attrs = '', labelAttrs = '' }) =>
   P('cta-whatsapp', { href: waLink(message), label: label || UI.whatsapp, variant, service, attrs, labelAttrs });
 const ctaPhone = ({ variant = 'primary', service = '', label, e164 = phone1.e164 }) => P('cta-phone', { variant, service, label: label || UI.call, e164 });
-const ctaPair = (o) => `<div class="cta-pair">${ctaWa(o)}${ctaPhone({ variant: o.variant, service: o.service })}</div>`;
+const ctaInsta = () => (filled(site.instagram) ? `<a class="btn btn--ghost btn--ig" href="${esc(site.instagram)}" target="_blank" rel="noopener" data-ga="instagram"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>Instagram</a>` : '');
+const ctaPair = (o) => `<div class="cta-pair">${ctaWa(o)}${ctaPhone({ variant: o.variant, service: o.service })}${ctaInsta()}</div>`;
 
-const serviceRow = (sp, i, blurbs) => P('service-row', {
-  url: sp.url, n: String(i + 1).padStart(2, '0'), name: sp.name,
-  text: blurbs[sp.url] || sp.fm.lede || '', pos: pos(sp.fm.image),
-  picture: picture(sp.fm.image || 'ceviz-masa', { sizes: '(min-width: 48em) 144px, 72px', where: sp.file }),
-});
-// "[Ad](/url): aciklama" maddelerinden satir aciklamalari
-function collectBlurbs() {
-  const out = {}; const rowSections = new Set();
-  for (const p of [byType('services')[0], byType('home')[0]].filter(Boolean)) {
-    for (const s of p.sections) {
-      const ul = s.blocks.find((b) => b.t === 'ul');
-      if (!ul) continue;
-      let n = 0;
-      for (const it of ul.items) {
-        const m = it.match(/^\[([^\]]+)\]\(([^)]+)\):\s*(.+)$/);
-        if (m && serviceByKey[m[2].split('/').filter(Boolean).pop()]) { if (!out[m[2]]) out[m[2]] = cap(m[3]); n++; }
-      }
-      if (n >= 3) rowSections.add(s);
-    }
-  }
-  return { blurbs: out, rowSections };
-}
-const { blurbs, rowSections } = collectBlurbs();
+const serviceTiles = () => servicePages.map((s) => tile({ url: s.url, image: s.fm.tile_image || s.fm.image, alt: s.fm.tile_alt || s.fm.image_alt || '', title: esc(s.fm.tile_title || s.name), text: s.fm.tile_text || s.fm.lede || '', sizes: '(min-width: 64em) 20vw, (min-width: 48em) 50vw, 100vw' }, s.file)).join('');
 
 function nav(items, current, cls = '') {
   return items.map((i) => {
@@ -233,50 +214,41 @@ const footerLinks = `${instaLink}<a href="/cerez-politikasi/">${esc(UI.cookiePol
 
 function workItem(w, whereTag) {
   const key = imgKey(w.image, 'portfolyo.json');
-  const svc = serviceByKey[(w.service || '').split('/').filter(Boolean).pop()];
-  const tags = (filled(w.finish) ? `<div><dt>${esc(UI.surface.toLocaleUpperCase('tr'))}</dt><dd>${esc(w.finish)}</dd></div>` : '')
-    + (svc ? `<div><dt>${esc(UI.service.toLocaleUpperCase('tr'))}</dt><dd>${esc(svc.name)}</dd></div>` : '');
-  const wa = `<a class="work__more" href="${waLink(w.wa_message || site.waDefault)}" target="_blank" rel="noopener" data-wa data-service="${esc(whereTag)}">${esc(UI.similar)}<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>`;
-  return P('work-item', { title: w.title, alt: w.alt || w.title, full: fullWebp(key), pos: pos(key), tags, wa,
-    picture: picture(key, { sizes: '(min-width: 64em) 21rem, (min-width: 40em) 45vw, 92vw', alt: w.alt || w.title, where: 'portfolyo.json' }) });
+  const wa = `<a class="work__more" href="${waLink(w.wa_message || site.waDefault)}" target="_blank" rel="noopener" data-wa data-service="${esc(whereTag)}">${esc(UI.similar)}</a>`;
+  return P('work-item', { title: w.title, alt: w.alt || w.title, full: fullWebp(key), pos: pos(key), wa,
+    picture: picture(key, { sizes: '(min-width: 48em) 33vw, 50vw', alt: w.alt || w.title, where: 'portfolyo.json' }) });
 }
-function processHtml(steps, note) {
-  const n = steps.length;
-  const lis = steps.map((s, i) => `<li class="layer${i === n - 1 ? ' koyu-panel' : ''}"><span class="layer__n tnum" aria-hidden="true">${i + 1}</span><span class="layer__t">${inline(s)}</span></li>`).join('');
-  return render(partial('process'), { ...G, steps: lis, note: note ? inline(note) : '' });
-}
+// 3'e bolunmeyip 2'ye bolunen grup iki sutun olur: bos sutun kalmaz
+const worksGrid = (items, tag) => `<div class="works${items.length % 3 && items.length % 2 === 0 ? ' works--2' : ''}">${items.map((w) => workItem(w, tag)).join('')}</div>`;
+const title = (t) => `<h2 class="gtitle"><span>${inline(t)}</span></h2>`;
+// h2'si cizgili baslik olan okuma sutunu
+const proseSection = (s) => `${title(s.title)}\n${blocksHtml(s.blocks)}`;
+const proseWrap = (secs) => secs.length ? `<section class="gsec"><div class="col prose">${secs.map(proseSection).join('\n')}</div></section>` : '';
+const colSection = (heading, body) => `<section class="gsec"><div class="col">${title(heading)}${body}</div></section>`;
 function stepsFrom(section) {
   if (!section) return null;
   const ol = section.blocks.find((b) => b.t === 'ol');
   if (!ol) return null;
   const note = section.blocks.filter((b) => b.t === 'p').map((b) => b.text).join(' ');
-  return { steps: ol.items, note };
+  return { steps: ol.items.map((s) => `<li>${inline(s)}</li>`).join(''), note };
 }
-const processBlock = (section, title) => {
-  const st = stepsFrom(section);
-  if (!st) return '';
-  return `<section class="section"><div class="wrap"><h2 class="sec-title">${esc(title)}</h2>${processHtml(st.steps, st.note)}</div></section>`;
-};
 const sectionBy = (p, ...slugs) => p.sections.find((s) => slugs.includes(s.slug));
-
-function closingCta(p, title, text) {
-  return `<section class="section"><div class="wrap"><div class="cta-panel koyu-panel"><h2>${esc(title)}</h2>${text ? `<p class="lede">${esc(text)}</p>` : ''}${ctaPair({ message: p.fm.wa_message || site.waDefault, service: p.key })}</div></div></section>`;
-}
+const closingCta = (p) => `<section class="gsec gsec--end"><div class="col">${title(p.fm.h1)}${ctaPair({ message: p.fm.wa_message || site.waDefault, service: p.key })}</div></section>`;
 const crumbs = (items) => P('breadcrumb', { items: items.map((c, i) => i === items.length - 1
   ? `<li><span aria-current="page">${esc(c.name)}</span></li>` : `<li><a href="${c.url}">${esc(c.name)}</a></li>`).join('') });
-const pageHead = (p, extra = '') => `<div class="wrap page-head"><p class="eyebrow">${esc(site.serviceArea)}</p><h1>${esc(p.fm.h1)}</h1><p class="lede">${esc(p.fm.lede)}</p>${extra}</div>`;
-const heroFig = (p, sizes) => `<figure class="kapak"><div class="ph" style="--pos:${pos(p.fm.image)}">${picture(p.fm.image || 'ceviz-masa', { sizes, priority: true, alt: p.fm.image_alt || '', where: p.file })}</div></figure>`;
-const svcHero = (p) => `<div class="wrap svc-hero"><div><p class="eyebrow">${esc(site.serviceArea)}</p><h1>${esc(p.fm.h1)}</h1><p class="lede">${esc(p.fm.lede)}</p>${ctaPair({ message: p.fm.wa_message || site.waDefault, service: p.key })}</div>${heroFig(p, '(min-width: 48em) 40vw, 92vw')}</div>`;
-const extraProse = (p, used) => p.sections.filter((s) => !used.has(s));
+const pageHead = (p, extra = '') => `<div class="wrap page-head"><h1>${esc(p.fm.h1)}</h1><p class="lede">${esc(p.fm.lede)}</p>${extra}</div>`;
+const banner = (p, crumbHtml) => `<section class="banner" style="--pos:${pos(p.fm.image)}"><div class="banner__media">${picture(p.fm.image, { sizes: '100vw', priority: true, alt: p.fm.image_alt || '', where: p.file })}</div><div class="wrap banner__in">${crumbHtml}<h1>${esc(p.fm.h1)}</h1><p class="lede">${esc(p.fm.lede)}</p>${ctaPair({ message: p.fm.wa_message || site.waDefault, service: p.key })}</div></section>`;
+const mapLink = (href, label) => `<a class="btn btn--ghost btn--compact" href="${href}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>${esc(label)}</span></a>`;
 
 // ---------------------------------------------------------------- sayfa baglamlari
 function buildContext(p) {
   const ctx = { ...G, page: p, pageKey: p.key, serviceKey: p.key, title: p.fm.title, description: p.fm.description,
     h1: p.fm.h1, lede: p.fm.lede, noindex: p.type === '404', canonical: p.type === '404' ? '' : BASE + p.url,
-    ogImage: `${BASE}/img/og-ceviz-masa.jpg`, cssUrl: assets.css, jsUrl: assets.js, ccUrl: `/js/${CC_FILE}`, sprite: SPRITE,
+    ogImage: `${BASE}/img/${p.fm.image && existsSync(join(SRC, 'img', `og-${p.fm.image}.jpg`)) ? `og-${p.fm.image}.jpg` : 'og-ceviz-masa.jpg'}`, cssUrl: assets.css, jsUrl: assets.js, ccUrl: `/js/${CC_FILE}`, sprite: SPRITE,
     navItems: nav(navItems, p.url), footerNav: nav([{ label: 'Ana sayfa', href: '/' }, ...navItems], p.url === '/' ? '/' : p.url).replace(/ aria-current="page"/g, ''),
+    instaHead: instagram ? `<a class="site-header__ig" href="${esc(instagram)}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg><span class="sr">Instagram</span></a>` : '',
     footerServices, footerLinks, waHref: waLink(p.fm.wa_message || site.waDefault), preload: '', lightbox: '', content: '' };
-  ctx.footerNav = navItems.map((i) => `<li><a href="${i.href}">${esc(i.label)}</a></li>`).join('');
+  ctx.footerNav = [...navItems, { label: 'Rehber', href: '/rehber/' }].map((i) => `<li><a href="${i.href}">${esc(i.label)}</a></li>`).join('');
   // JSON-LD
   const ld = [JSON.stringify(schemaObj)];
   if (p.type === 'service') {
@@ -284,12 +256,23 @@ function buildContext(p) {
       { '@type': 'ListItem', position: 1, name: UI.home, item: BASE + '/' },
       { '@type': 'ListItem', position: 2, name: UI.services, item: BASE + '/hizmetler/' },
       { '@type': 'ListItem', position: 3, name: p.name, item: BASE + p.url }] }));
+    ld.push(JSON.stringify({ '@context': 'https://schema.org', '@type': 'Service', name: p.name, serviceType: p.name, description: p.fm.description, url: BASE + p.url,
+      ...(p.fm.image && existsSync(join(SRC, 'img', `og-${p.fm.image}.jpg`)) ? { image: `${BASE}/img/og-${p.fm.image}.jpg` } : {}),
+      provider: { '@id': schemaObj['@id'] }, areaServed: schemaObj.areaServed }));
+  }
+  if (p.type === 'guide') {
+    ld.push(JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: UI.home, item: BASE + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Rehber', item: BASE + '/rehber/' },
+      { '@type': 'ListItem', position: 3, name: p.fm.h1, item: BASE + p.url }] }));
+    ld.push(JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: p.fm.h1, description: p.fm.description, inLanguage: 'tr',
+      author: { '@id': schemaObj['@id'] }, publisher: { '@id': schemaObj['@id'] }, mainEntityOfPage: BASE + p.url }));
   }
   ctx.jsonld = ld.map((j) => `<script type="application/ld+json">${j.replace(/</g, '\\u003c')}</script>`).join('\n');
-  if (['home', 'service', 'services', 'about'].includes(p.type) && p.fm.image) {
+  if (p.type === 'home') ctx.preload = `<link rel="preload" as="image" href="${media['acilis-poster.jpg']}" media="(max-width: 63.99em)" fetchpriority="high">`;
+  if (p.type === 'service' && p.fm.image) {
     const k = imgKey(p.fm.image, p.file);
-    const sizes = p.type === 'home' ? '100vw' : '(min-width: 48em) 40vw, 92vw';
-    ctx.preload = `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(k, 'avif')}" imagesizes="${sizes}" fetchpriority="high">`;
+    ctx.preload = `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(k, 'avif')}" imagesizes="100vw" fetchpriority="high">`;
   }
   return ctx;
 }
@@ -298,117 +281,123 @@ const layouts = {};
 const layout = (t) => (layouts[t] ??= read(join(SRC, 'layouts', `${t}.html`)));
 
 function buildBody(p, ctx) {
-  const used = new Set();
   const works = worksRaw.map((w) => ({ ...w, svc: (w.service || '').split('/').filter(Boolean).pop() }));
   switch (p.type) {
     case 'home': {
       const c = site.composer || {};
       const chips = (arr) => (arr || []).map((o) => { const x = typeof o === 'string' ? { label: o, text: o } : o; return `<button class="chip" type="button" aria-pressed="false" data-text="${esc(x.text ?? x.label)}">${esc(x.label)}</button>`; }).join('');
       const msg = p.fm.wa_message || site.waDefault;
-      ctx.heroPicture = picture(p.fm.image || 'ceviz-masa', { sizes: '100vw', priority: true, alt: 'Boya kabininde cilalı ceviz masalar', where: p.file });
-      ctx.heroPos = pos(p.fm.image);
-      ctx.heroCta = ctaPair({ message: msg, label: c.buttonLabel || UI.whatsapp, service: p.key, attrs: ' data-composer-link', labelAttrs: ' data-composer-label' });
+      ctx.videoUrl = media['acilis.mp4'];
+      ctx.posterUrl = media['acilis-poster.jpg'];
+      ctx.heroSlides = [1, 2, 3, 4, 5].map((i) => `<div class="ghero__col"><img src="${media[`sutun-${i}.jpg`]}" width="432" height="768" alt="" loading="lazy" decoding="async"><video muted loop playsinline preload="none" width="432" height="768" tabindex="-1" data-col-src="${media[`sutun-${i}.mp4`]}"></video></div>`).join('');
+      ctx.heroCta = ctaWa({ message: msg, label: UI.whatsapp, service: p.key }) + ctaPhone({ service: p.key }) + ctaInsta();
       ctx.composer = c.what ? P('wa-composer', { template: c.template, whatDefault: c.whatDefault || '', finishDefault: c.finishDefault || '', buttonLabel: c.buttonLabel || UI.whatsapp,
-        defaultMsg: msg, sendLabel: UI.composerSend, title: c.title, whatLabel: c.whatLabel, finishLabel: c.finishLabel, whatChips: chips(c.what), finishChips: chips(c.finish) }) : '';
-      ctx.servicesTitle = p.fm.services_title || UI.services;
-      ctx.servicesText = p.fm.services_text || '';
-      ctx.serviceRows = servicePages.map((s, i) => serviceRow(s, i, blurbs)).join('');
-      ctx.matGlossTitle = p.fm.mat_gloss_title || '';
-      ctx.matTitle = p.fm.mat_title || UI.mat; ctx.matText = p.fm.mat_text || '';
-      ctx.glossTitle = p.fm.gloss_title || UI.gloss; ctx.glossText = p.fm.gloss_text || '';
-      ctx.matPicture = picture('mutfak-dolabi', { sizes: '(min-width: 48em) 40rem, 92vw', alt: 'Beyaz ipek mat lake mutfak dolabı', where: 'home' });
-      ctx.matPos = pos('mutfak-dolabi');
+        defaultMsg: msg, sendLabel: UI.composerSend, title: c.title, whatLabel: c.whatLabel, finishLabel: c.finishLabel, whatChips: chips(c.what), finishChips: chips(c.finish),
+        button: ctaWa({ message: msg, label: c.buttonLabel || UI.whatsapp, service: p.key, attrs: ' data-composer-link', labelAttrs: ' data-composer-label' }) }) : '';
+      ctx.serviceTiles = serviceTiles();
+      ctx.eyebrow = p.fm.eyebrow || '';
+      ctx.matGlossTitle = p.fm.mat_gloss_title;
+      ctx.finishTiles = tile({ url: '/hizmetler/lake-cila/', image: 'kemerli-lake-dolap', alt: 'Kemerli kapaklı, ipek mat lake dolap', title: esc(p.fm.mat_title || UI.mat), text: p.fm.mat_text }, p.file)
+        + tile({ url: '/hizmetler/ahsap-cila-vernik/', image: 'high-gloss-damarli-tabla', alt: 'Işığı yansıtan high gloss ahşap yüzey', title: `<span lang="en">${esc(p.fm.gloss_title || UI.gloss)}</span>`, text: p.fm.gloss_text }, p.file);
       ctx.portfolioTitle = p.fm.portfolio_title || UI.allWorks;
-      const picks = works.slice(0, 3);
-      ctx.pick = picks.map((w, i) => { const k = imgKey(w.image, 'portfolyo.json');
-        return `<figure class="kapak ${i === 0 ? 'pick__big' : ''}"><div class="ph" style="--pos:${pos(k)}">${picture(k, { sizes: i === 0 ? '(min-width: 48em) 40rem, 92vw' : '(min-width: 48em) 28rem, 46vw', alt: w.alt || w.title, where: 'portfolyo.json' })}</div><figcaption>${esc(w.title)}</figcaption></figure>`; }).join('');
-      ctx.allWorksLabel = UI.allWorks;
-      ctx.grainStrip = P('grain-strip', { picture: picture('ceviz-masa-serit', { sizes: '100vw', where: 'home' }) });
-      const procSec = p.sections.find((s) => s.blocks.some((b) => b.t === 'ol'));
-      ctx.processBlock = processBlock(procSec, p.fm.process_title || (procSec && procSec.title) || '');
-      ctx.workshopTitle = p.fm.workshop_title || '';
-      const wsec = sectionBy(p, 'atolye');
-      ctx.workshopText = wsec ? blocksHtml(wsec.blocks) : '';
-      ctx.visitTitle = p.fm.visit_title || UI.visitTitle; ctx.visitText = p.fm.visit_text || UI.visitText;
+      ctx.shots = works.filter((w) => w.home).sort((x, y) => x.home - y.home).map((w) => `<figure class="gshot" style="--pos:${pos(w.image)}">${picture(imgKey(w.image, 'portfolyo.json'), { sizes: '(min-width: 48em) 33vw, 50vw', alt: w.alt || w.title, where: 'portfolyo.json' })}<figcaption>${esc(w.title)}</figcaption></figure>`).join('');
+      const proc = p.sections.find((s) => s.blocks.some((b) => b.t === 'ol'));
+      const st = stepsFrom(proc) || { steps: '', note: '' };
+      ctx.processTitle = p.fm.process_title || (proc && proc.title) || '';
+      ctx.steps = st.steps; ctx.processNote = st.note;
+      ctx.workshopPicture = picture('boya-kabini-uygulama', { sizes: '(min-width: 48em) 28rem, 92vw', alt: 'Boya kabininde masa tablalarına cila uygulaması', where: p.file });
+      ctx.visitTitle = p.fm.visit_title || UI.visitTitle;
       ctx.mapBox = mapBox;
-      ctx.openMapLink = `<a class="btn btn--ghost btn--compact" href="${mapOpen}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>${esc(UI.openMap)}</span></a>`;
+      ctx.openMapLink = mapLink(mapOpen, UI.openMap);
+      ctx.directionsLink = mapLink(directions, UI.directions);
       ctx.requestLocation = ctaWa({ message: UI.requestLocationMessage, label: UI.requestLocation, variant: 'compact', service: p.key });
-      ctx.directionsLink = `<a class="btn btn--ghost btn--compact" href="${directions}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>${esc(UI.directions)}</span></a>`;
       ctx.nap = P('nap', {});
       break;
     }
     case 'services': {
       ctx.breadcrumb = crumbs([{ name: UI.home, url: '/' }, { name: p.name || p.fm.h1 }]);
-      ctx.svcHero = svcHero(p);
-      const rs = [...rowSections][0];
-      ctx.rowsTitle = rs ? rs.title : '';
-      ctx.serviceRows = servicePages.map((s, i) => serviceRow(s, i, blurbs)).join('');
-      if (rs) used.add(rs);
-      ctx.prose = proseWrap(extraProse(p, used));
-      ctx.cta = closingCta(p, p.fm.h1, '');
+      ctx.pageHead = pageHead(p);
+      ctx.serviceTiles = serviceTiles();
+      // "Hangi isi secmeli" listesi karolarin metniyle ayni; tekrar basilmaz
+      ctx.prose = proseWrap(p.sections.filter((s) => s.slug !== 'hangi-isi-secmeli'));
+      ctx.cta = closingCta(p);
       break;
     }
     case 'service': {
-      ctx.breadcrumb = crumbs([{ name: UI.home, url: '/' }, { name: UI.services, url: '/hizmetler/' }, { name: p.name }]);
-      ctx.svcHero = svcHero(p);
+      ctx.banner = banner(p, crumbs([{ name: UI.home, url: '/' }, { name: UI.services, url: '/hizmetler/' }, { name: p.name }]));
       const apply = sectionBy(p, 'nerelere-uygulanir');
       const how = sectionBy(p, 'nasil-calisiyoruz');
       const faq = sectionBy(p, 'sik-sorulanlar', 'sik-sorulan-sorular');
-      [apply, how, faq].forEach((s) => s && used.add(s));
-      ctx.apply = apply ? `<section class="section section--tint"><div class="wrap"><h2 class="sec-title">${esc(apply.title)}</h2>${(() => { const ul = apply.blocks.find((b) => b.t === 'ul'); const rest = apply.blocks.filter((b) => b !== ul); return (ul ? `<ul class="apply-list">${ul.items.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>` : '') + (rest.length ? `<div class="prose" style="margin-top:var(--s-5)">${blocksHtml(rest)}</div>` : ''); })()}</div></section>` : '';
-      const extras = extraProse(p, used);
-      let ex = '';
-      extras.forEach((s, i) => {
-        ex += proseWrap([s]);
-      });
-      ctx.extras = ex;
+      if (apply) {
+        const ul = apply.blocks.find((b) => b.t === 'ul');
+        const rest = apply.blocks.filter((b) => b !== ul);
+        ctx.apply = colSection(apply.title, (ul ? `<ul class="apply-list">${ul.items.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>` : '') + (rest.length ? `<div class="prose">${blocksHtml(rest)}</div>` : ''));
+      }
+      ctx.extras = proseWrap(p.sections.filter((s) => ![apply, how, faq].includes(s)));
       const mine = works.filter((w) => w.svc === p.key);
-      ctx.works = mine.length ? `<section class="section"><div class="wrap"><h2 class="sec-title">${esc(UI.portfolioTitle || 'Atölyeden işler')}</h2><div class="works">${mine.map((w) => workItem(w, p.key)).join('')}</div></div></section>` : '';
+      ctx.works = mine.length ? `<section class="gsec">${title('Atölyeden işler')}<div class="wrap">${worksGrid(mine, p.key)}</div></section>` : '';
       if (mine.length) ctx.lightbox = render(partial('lightbox'), G);
-      ctx.process = how ? (stepsFrom(how) ? processBlock(how, how.title) : proseWrap([how])) : '';
-      ctx.faq = faq ? `<section class="section section--tint"><div class="wrap"><h2 class="sec-title">${esc(faq.title)}</h2>${faqHtml(faq.blocks)}<div style="margin-top:var(--s-6)">${ctaPair({ message: p.fm.wa_message || site.waDefault, service: p.key })}</div></div></section>` : '';
-      ctx.others = `<section class="section"><div class="wrap"><h2 class="sec-title">${esc(UI.otherServices)}</h2><ul class="link-list link-list--wide">${servicePages.filter((s) => s !== p).map((s) => `<li><a href="${s.url}"><span>${esc(s.name)}</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></li>`).join('')}</ul></div></section>`;
-      ctx.cta = closingCta(p, p.fm.h1, '');
+      const st = stepsFrom(how);
+      ctx.process = st ? colSection(how.title, render(partial('process'), { steps: st.steps, note: st.note ? inline(st.note) : '' })) : how ? proseWrap([how]) : '';
+      ctx.faq = faq ? colSection(faq.title, `${faqHtml(faq.blocks)}${ctaPair({ message: p.fm.wa_message || site.waDefault, service: p.key })}`) : '';
+      ctx.others = `<section class="gsec">${title(UI.otherServices)}<div class="wrap"><ul class="row-links">${servicePages.filter((s) => s !== p).map((s) => `<li><a href="${s.url}">${esc(s.name)}</a></li>`).join('')}</ul></div></section>`;
+      ctx.cta = closingCta(p);
       break;
     }
     case 'portfolio': {
       ctx.pageHead = pageHead(p, ctaPair({ message: p.fm.wa_message || site.waDefault, service: p.key }));
-      const groups = servicePages.map((s) => ({ s, items: works.filter((w) => w.svc === s.key) })).filter((g) => g.items.length);
-      ctx.groups = groups.map((g) => `<section class="works-group"><h2>${esc(g.s.name)}</h2><div class="works">${g.items.map((w) => workItem(w, g.s.key)).join('')}</div></section>`).join('');
+      ctx.groups = servicePages.map((s) => ({ s, items: works.filter((w) => w.svc === s.key) })).filter((g) => g.items.length)
+        .map((g) => `<section class="gsec">${title(g.s.name)}<div class="wrap">${worksGrid(g.items, g.s.key)}</div></section>`).join('');
       ctx.lightbox = render(partial('lightbox'), G);
-      ctx.prose = proseWrap(p.sections, 'section--tint');
+      ctx.prose = proseWrap(p.sections);
       break;
     }
     case 'about': {
       ctx.breadcrumb = crumbs([{ name: UI.home, url: '/' }, { name: p.fm.h1 }]);
       ctx.pageHead = pageHead(p, ctaPair({ message: p.fm.wa_message || site.waDefault, service: p.key }));
-      ctx.figs = ['ceviz-masa', 'yesil-lake-konsol'].map((k) => `<figure class="kapak"><div class="ph" style="--pos:${pos(k)}">${picture(k, { sizes: '(min-width: 40em) 45vw, 92vw', alt: k === 'ceviz-masa' ? 'Boya kabininde cilalı ceviz masalar' : 'Boya kabininde zeytin yeşili lake konsol', where: 'about' })}</div></figure>`).join('');
-      ctx.prose = proseWrap(p.sections);
+      ctx.figs = [['boya-kabini-uygulama', 'Boya kabininde masa tablalarına cila uygulaması'], ['boya-kabini-masalar', 'Boya kabininde kuruyan ahşap masa tablaları']]
+        .map(([k, alt]) => `<figure class="ph" style="--pos:${pos(k)}">${picture(k, { sizes: '(min-width: 64em) 28rem, (min-width: 40em) 45vw, 92vw', alt, where: p.file })}</figure>`).join('');
+      ctx.prose = p.sections.map(proseSection).join('\n');
       ctx.nap = P('nap', {});
-      ctx.directionsLink = `<a class="btn btn--ghost btn--compact" href="${directions}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>${esc(UI.directions)}</span></a>`;
+      ctx.directionsLink = mapLink(directions, UI.directions);
       break;
     }
     case 'contact': {
       ctx.breadcrumb = crumbs([{ name: UI.home, url: '/' }, { name: p.fm.h1 }]);
       ctx.pageHead = pageHead(p);
-      ctx.phoneList = phones.map((ph) => `<li><a class="kapak" href="tel:${esc(ph.e164)}" data-phone data-service="${p.key}"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>${esc(ph.display)}</a></li>`).join('');
+      ctx.phoneList = phones.map((ph) => `<li><a href="tel:${esc(ph.e164)}" data-phone data-service="${p.key}"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg>${esc(ph.display)}</a></li>`).join('');
       ctx.waBtn = ctaWa({ message: p.fm.wa_message || site.waDefault, service: p.key });
-      ctx.directionsLink = `<a class="btn btn--ghost" href="${directions}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>${esc(UI.directions)}</span></a>`;
+      ctx.directionsLink = mapLink(directions, UI.directions);
+      ctx.openMapLink = mapLink(mapOpen, UI.openMap);
       ctx.emailLine = email ? `<p><a href="mailto:${esc(email)}">${esc(email)}</a></p>` : '';
-      ctx.instaLine = instagram ? `<p><a href="${esc(instagram)}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false" style="display:inline;vertical-align:-.3em;margin-right:.4rem"><use href="#i-instagram"/></svg>${esc(UI.instagram)}</a></p>` : '';
+      ctx.instaLine = instagram ? `<p><a href="${esc(instagram)}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>${esc(UI.instagram)}</a></p>` : '';
       ctx.map = mapBox;
-      ctx.openMapLink = `<a class="btn btn--ghost" href="${mapOpen}" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg><span>${esc(UI.openMap)}</span></a>`;
       ctx.prose = proseWrap(p.sections);
       break;
     }
     case 'legal': {
       ctx.pageHead = pageHead(p);
-      ctx.prose = `<div class="wrap legal-body"><div class="prose">${p.sections.map(proseSection).join('\n')}</div></div>`;
+      ctx.prose = proseWrap(p.sections).replace('class="gsec"', 'class="gsec gsec--end"');
+      break;
+    }
+    case 'guide-index': {
+      ctx.breadcrumb = crumbs([{ name: UI.home, url: '/' }, { name: p.fm.h1 }]);
+      ctx.pageHead = pageHead(p);
+      ctx.prose = `<section class="gsec gsec--end"><ul class="col guide-list">${byType('guide').sort((a, b) => a.order - b.order).map((g) => `<li><a href="${g.url}">${esc(g.fm.h1)}</a><p>${esc(g.fm.summary)}</p></li>`).join('')}</ul></section>`;
+      break;
+    }
+    case 'guide': {
+      ctx.breadcrumb = crumbs([{ name: UI.home, url: '/' }, { name: 'Rehber', url: '/rehber/' }, { name: p.fm.h1 }]);
+      ctx.pageHead = pageHead(p);
+      const faq = sectionBy(p, 'sik-sorulanlar');
+      ctx.prose = proseWrap(p.sections.filter((s) => s !== faq)).replace('class="col prose"', 'class="col prose guide"');
+      ctx.faq = faq ? colSection(faq.title, faqHtml(faq.blocks)) : '';
+      ctx.cta = closingCta(p);
       break;
     }
     case '404': {
       const ul = (p.sections.flatMap((s) => s.blocks).find((b) => b.t === 'ul') || { items: [] });
-      ctx.linkList = ul.items.map((i) => `<li>${inline(i).replace(/^<a (.*?)>(.*?)<\/a>$/, `<a $1><span>$2</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>`)}</li>`).join('');
+      ctx.linkList = ul.items.map((i) => `<li>${inline(i)}</li>`).join('');
       ctx.ctaPair = ctaPair({ message: p.fm.wa_message || site.waDefault, service: '404' });
       ctx.notfoundTitle = p.sections[0] ? p.sections[0].title : '';
       break;
@@ -422,6 +411,9 @@ function buildBody(p, ctx) {
 const SPRITE = read(join(SRC, 'icons.svg'));
 const css = [read(join(SRC, 'vendor', 'cookieconsent.css')), ...['fonts', 'tokens', 'base', 'components'].map((n) => read(join(SRC, 'css', `${n}.css`)))].join('\n');
 const js = read(join(SRC, 'js', 'main.js'));
+// surum ekli adres: ayni adla degisen dosya onbellekten eski gelmesin
+const MEDIA_DIR = join(SRC, 'media');
+const media = Object.fromEntries(readdirSync(MEDIA_DIR).map((f) => [f, `/media/${f}?v=${createHash('md5').update(readFileSync(join(MEDIA_DIR, f))).digest('hex').slice(0, 8)}`]));
 const assets = { css: `/css/styles.css?v=${hash(css)}`, js: `/js/main.js?v=${hash(js)}` };
 
 rmSync(DIST, { recursive: true, force: true });
@@ -429,7 +421,7 @@ const out = (rel, data) => { const f = join(DIST, rel); mkdirSync(dirname(f), { 
 out('css/styles.css', css);
 out('js/main.js', js);
 
-const typeLayout = { home: 'home', services: 'services', service: 'service', portfolio: 'portfolio', about: 'about', contact: 'contact', legal: 'legal', 404: '404' };
+const typeLayout = { guide: 'guide', 'guide-index': 'guide', home: 'home', services: 'services', service: 'service', portfolio: 'portfolio', about: 'about', contact: 'contact', legal: 'legal', 404: '404' };
 let count = 0;
 for (const p of pages) {
   const ctx = buildBody(p, buildContext(p));
@@ -446,6 +438,7 @@ for (const f of readdirSync(SRC)) {
   if (/\.(ico|png|webmanifest)$|^google[0-9a-f]+\.html$/.test(f)) copy(join(SRC, f), f);
 }
 copy(join(SRC, 'vendor', 'cookieconsent.umd.js'), `js/${CC_FILE}`);
+for (const f of readdirSync(MEDIA_DIR)) copy(join(MEDIA_DIR, f), `media/${f}`);
 for (const f of readdirSync(join(SRC, 'fonts'))) copy(join(SRC, 'fonts', f), `fonts/${f}`);
 for (const f of readdirSync(join(SRC, 'img'))) if (f !== 'manifest.json') copy(join(SRC, 'img', f), `img/${f}`);
 for (const f of ['sitemap.xml', 'robots.txt']) {

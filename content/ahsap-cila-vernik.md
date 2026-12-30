@@ -6,8 +6,10 @@ description: Ceviz, meşe ve masif ahşap masalara damarı gösteren doğal cila
 h1: Ahşap cila ve doğal vernik
 lede: Ceviz, meşe ve masif masalarda damar görünür kalsın istiyorsanız. Atölyemizde kat kat koruyucu doğal ipek cila uyguluyoruz.
 wa_message: Merhaba, ahşap masam için cila ya da vernik yaptırmak istiyorum. Fotoğrafını göndereceğim.
-image: ceviz-masa
-image_alt: Boya kabininde sıralı duran ceviz masalar, cilalı yüzeyde ahşap damarı görünüyor
+image: high-gloss-ceviz-masa
+image_alt: Parlak cilalı ceviz masa tablası
+tile_title: Ahşap cila ve doğal vernik
+tile_text: Ahşabın damarı görünsün istiyorsanız.
 order: 4
 ---
 ## Nerelere uygulanır
@@ -43,16 +45,18 @@ Evet. Eski katı zımparalayıp temizliyor, yeniden uyguluyoruz. Derin çizik ya
 
 ### Ne kadar sürer?
 
-Eşyanın büyüklüğüne ve eski katın durumuna göre değişir. Fotoğrafa bakınca kaç gün süreceğini de söyleriz.
-
-[DOLDUR: ortalama teslim süresi]
+Çoğu işi 15 ile 20 iş günü içinde teslim ediyoruz. Kesin süreyi eşyanın büyüklüğüne ve eski katın durumuna göre, fotoğrafa bakınca söyleriz.
 
 ### Ne kadar tutar?
 
 Fiyat masanın ölçüsüne ve durumuna bağlı. Yanlış rakam vermemek için fotoğrafa bakmadan fiyat söylemiyoruz.
 
+### İşten sonra bir sorun çıkarsa?
+
+Bize haber verin, gelip bakarız. Bizden kaynaklanan bir kusur varsa ücretsiz düzeltiriz.
+
 ### Evime gelip yapıyor musunuz?
 
-[DOLDUR: yerinde uygulama veya nakliye yapılıyor mu?]
+Hayır, boyamayı evde yapmıyoruz. Eşyayı evinizden söküp alıyor, Buca'daki atölyemizde boyuyor, bitince geri getirip takıyoruz. Evinizde toz ve boya kokusu olmaz.
 
-Boyamayı Buca'daki atölyemizde yapıyoruz. Evinizde toz ve boya kokusu olmaz. Eşyanın atölyeye nasıl geleceğini WhatsApp'ta birlikte konuşuruz.
+[DOLDUR: teslimat bölgesi ve ücreti]

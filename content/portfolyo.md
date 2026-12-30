@@ -11,6 +11,6 @@ order: 7
 ---
 ## Fotoğraflar hakkında
 
-Fotoğrafların hiçbirinde renk düzeltmesi ya da filtre yok. Yalnızca kırpıldılar. Yüzeyin ekrandaki görünümü ile gerçeği arasında küçük fark olabilir.
+Yüzeyin ekrandaki görünümü ile gerçeği arasında küçük fark olabilir.
 
 [DOLDUR: yeni iş fotoğrafları, özellikle high gloss, patina ve varak işleri, gerçek önce/sonra çiftleri]

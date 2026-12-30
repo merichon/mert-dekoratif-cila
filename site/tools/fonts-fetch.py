@@ -1,9 +1,9 @@
 # Yazı tiplerini Google Fonts'tan bir kez indirir; site onları kendi sunucusundan verir (ziyaretçi Google'a bağlanmaz).
 # Kullanım: python site/tools/fonts-fetch.py  -> site/src/fonts/*.woff2 + site/src/css/fonts.css
-# Lisans: Bodoni Moda ve Hanken Grotesk, SIL Open Font License 1.1.
+# Lisans: Hanken Grotesk, SIL Open Font License 1.1.
 import os, re, urllib.request
 
-URL = "https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..700;1,6..96,500&family=Hanken+Grotesk:wght@400..600&display=swap"
+URL = "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..600&display=swap"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 KEEP = {"latin", "latin-ext"}  # Türkçe harfler latin-ext'te
 ROOT = os.path.join(os.path.dirname(__file__), "..", "src")

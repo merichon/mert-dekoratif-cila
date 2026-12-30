@@ -1,15 +1,16 @@
-"""Gorsel uretici: _live/assets -> site/src/img (AVIF+WebP) + manifest.json.
+"""Gorsel uretici: -> site/src/img (AVIF+WebP) + manifest.json.
+Kaynaklar: _live/assets (eski fotograflar) ve Masaustu'ndeki iyilestirilmis fotograflar (varsa ai-cache surumu).
 Yalnizca kirpma ve boyutlandirma; renk/ton degisikligi yok. Calistir: python site/tools/images.py"""
 import json
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "_live" / "assets"
 OUT = ROOT / "site" / "src" / "img"
 OUT.mkdir(parents=True, exist_ok=True)
 
-WIDTHS = [160, 320, 480, 828, 1200, 1600]
+WIDTHS = [160, 320, 480, 828, 1200, 1440, 1600]
 PHOTOS = {
     "ceviz-masa": "ceviz_masa.jpg",
     "mutfak-dolabi": "mutfak_dolabi.jpg",
@@ -38,6 +39,43 @@ for key, fn in PHOTOS.items():
     elif im.width not in ws:
         ws.append(im.width)  # kaynak genisligini asma
     ws = sorted(set(ws))
+    save(im, key, ws)
+
+# yeni fotograflar: ad -> (dosya numarasi "20.41.<...>", varsa ai-cache anahtari)
+ENH = Path.home() / "Desktop" / "mobilyakar foto - iyilestirilmis"
+CACHE = ROOT / "site" / "tools" / "ai-cache"
+NEW = {
+    "beyaz-lake-mutfak": ("32", "g-lake"),
+    "high-gloss-ceviz-masa": ("41 (2)", "g-ahsap"),
+    "yesil-lake-tv-unitesi": ("45", "g-boyama"),
+    "petrol-patina-konsol": ("26 (1)", "g-ozel"),
+    "kemerli-lake-dolap": ("37", "g-mat"),
+    "high-gloss-damarli-tabla": ("34", "g-gloss"),
+    "isikli-duvar-konsolu": ("25 (4)", "g-is-konsol"),
+    "lake-banyo-dolabi": ("25 (3)", "g-is-banyo"),
+    "kutuk-sehpa": ("43 (1)", "g-is-kutuk"),
+    "beyaz-lake-gardirop": ("30 (1)", "g-is-gardirop"),
+    "yesil-lake-takim": ("45 (1)", "g-is-yesil"),
+    "patinali-sandalye": ("25", "g-is-sandalye"),
+    "boya-kabini-uygulama": ("39 (5)", "g-kabin"),
+    "boya-kabini-masalar": ("47 (3)", None),
+    "beyaz-lake-kose-dolap": ("24", None),
+    "beyaz-mutfak-ahsap-tezgah": ("24 (1)", None),
+    "koyu-lake-tv-unitesi": ("26 (2)", None),
+    "vizon-panjur-dolap": ("25 (1)", None),
+    "gri-lake-gardirop": ("36", None),
+    "ceviz-tabla-parlak": ("33 (1)", None),
+    "ahsap-masa-parlak": ("29 (1)", None),
+    "klasik-berjer": ("23", None),
+    "siyah-sandalye-iskeleti": ("47 (1)", None),
+    "petrol-patina-masa": ("26", None),
+    "oymali-klasik-koltuk": ("34 (2)", None),
+}
+for key, (num, cache) in NEW.items():
+    c = CACHE / f"{cache}.png"
+    f = c if cache and c.exists() else ENH / f"WhatsApp Image 2026-12-30 at 20.41.{num}.jpg"
+    im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+    ws = [w for w in (480, 828, 1200, 1440) if w <= im.width]
     save(im, key, ws)
 
 # ahsap serit: on plandaki masa tablasindan dar bir kirpim

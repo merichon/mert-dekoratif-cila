@@ -4,7 +4,7 @@
 Mert Dekoratif Cila Atölyesi — Buca / İzmir. Lake cila (ipek mat, high gloss), ahşap cila & doğal vernik, mobilya boyama & yenileme, özel renk / patina / varak.
 - Tel/WhatsApp: 0530 136 08 96 · Tel: 0539 792 87 85
 - Adres: Seyhan Mah. 641/1 Sk. No: 36, Buca / İzmir
-- Saatler: Pazartesi–Cumartesi 08:30–19:30
+- Saatler: Pazartesi–Cuma 08:30–19:30, Cumartesi 08:30–14:00, Pazar kapalı (sahibi 2026-12-30 onayladı)
 - Harita: 38.3716406, 27.1391415
 - E-posta yok, fiyat yok. Instagram linki şu an placeholder (instagram.com) — gerçek profil kullanıcıdan alınacak.
 
@@ -37,3 +37,13 @@ Görseller: `_live/assets/` (logo_clean.png 925 KB ve p3.png 706 KB optimize edi
 | site-builder | sonnet | HTML/CSS/JS uygulama, görsel optimizasyonu |
 | copy-seo | sonnet | Türkçe metin, meta, JSON-LD, yerel SEO |
 | site-qa | sonnet | Tarayıcıda mobil/masaüstü, erişilebilirlik, Lighthouse, link kontrolü |
+
+## Sahibinin onayladığı çalışma bilgileri (2026-12-30)
+- Söküm, taşıma, montaj atölyede: evden söküp alıyor, atölyede boyayıp geri getirip takıyorlar. Evde boya yapılmıyor; mutfak gövdesi de atölyede boyanıyor.
+- Tipik teslim: 15–20 iş günü.
+- Kumaş değişimi ve döşeme işi de üstleniliyor.
+- Oymalı parçalar elle hazırlanıyor.
+- Teslim sonrası atölyeden kaynaklanan kusur ücretsiz düzeltiliyor (süreli garanti sözü yok).
+- İzmir dışından iş ve mimar/proje işi alınıyor.
+- Portföydeki "bilgisayarda iyileştirildi" notu sahibinin isteğiyle kaldırıldı.
+- Ölçüye göre mobilya sitede "yapıyoruz" diye yazılır (sahibi 2026-12-30: "yaptırıp değil yapıyoruz").

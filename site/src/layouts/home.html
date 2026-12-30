@@ -1,64 +1,50 @@
-<section class="hero">
-  <div class="hero__media" style="--pos:{{heroPos}}">{{{heroPicture}}}</div>
-  <div class="hero__text">
-    <p class="eyebrow">{{serviceArea}}</p>
+<section class="ghero">
+  <div class="ghero__slides" aria-hidden="true">{{{heroSlides}}}</div>
+  <div class="ghero__media">
+    <video class="ghero__video" autoplay muted loop playsinline preload="metadata" poster="{{posterUrl}}" width="900" height="1600" aria-hidden="true" tabindex="-1" data-video><source src="{{videoUrl}}" type="video/mp4" media="(max-width: 63.99em)"></video>
+  </div>
+  <button class="ghero__pause" type="button" data-video-toggle>Hareketi durdur</button>
+  <div class="ghero__text">
+    <p class="ghero__eyebrow">{{eyebrow}}</p>
     <h1>{{h1}}</h1>
-    <p class="lede">{{lede}}</p>
-    <div class="cta-wrap">{{{heroCta}}}</div>
-    {{{composer}}}
+    <p>{{lede}}</p>
+    <div class="cta-pair">{{{heroCta}}}</div>
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>{{servicesTitle}}</h2>
-      {{#if servicesText}}<p class="lede">{{servicesText}}</p>{{/if}}
+<section class="gsec">
+  <h2 class="gtitle"><span>{{ui.services}}</span></h2>
+  <div class="gtiles">{{{serviceTiles}}}</div>
+</section>
+
+<section class="gsec">
+  <h2 class="gtitle"><span>{{matGlossTitle}}</span></h2>
+  <div class="gtiles">{{{finishTiles}}}</div>
+</section>
+
+<section class="gsec">
+  <h2 class="gtitle"><span>{{portfolioTitle}}</span></h2>
+  <div class="gshots">{{{shots}}}</div>
+  <p class="gmore"><a class="btn btn--ghost btn--compact" href="/portfolyo/">{{ui.allWorks}}</a></p>
+</section>
+
+<section class="gsec">
+  <h2 class="gtitle"><span>{{processTitle}}</span></h2>
+  <div class="gatolye__in">
+    {{{workshopPicture}}}
+    <div class="gatolye__body">
+      <ol class="gsteps">{{{steps}}}</ol>
+      <p class="gnote">{{processNote}}</p>
+      <p><a class="btn btn--ghost btn--compact" href="/hakkimizda/">Atölye hakkında</a></p>
     </div>
-    <ul class="srows">{{{serviceRows}}}</ul>
   </div>
 </section>
 
-<section class="section section--tint">
-  <div class="wrap">
-    <div class="sec-head">
-      {{#if matGlossTitle}}<h2>{{matGlossTitle}}</h2>{{/if}}
-      {{#if glossText}}<p class="lede">{{glossText}}</p>{{/if}}
-    </div>
-    <div class="surface surface--mat surface--wide">
-      <div class="ph" style="--pos:{{matPos}}">{{{matPicture}}}</div>
-      <div class="surface__body">
-        <h3>{{matTitle}}</h3>
-        {{#if matText}}<p>{{matText}}</p>{{/if}}
-      </div>
-    </div>
-  </div>
-</section>
+{{{composer}}}
 
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head"><h2>{{portfolioTitle}}</h2></div>
-    <div class="pick">{{{pick}}}</div>
-    <p class="section-more"><a class="link-arrow" href="/portfolyo/">{{allWorksLabel}}<svg class="ico" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a></p>
-  </div>
-</section>
-
-{{{grainStrip}}}
-
-{{{processBlock}}}
-
-<section class="section section--tint">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>{{visitTitle}}</h2>
-      <p class="lede">{{visitText}}</p>
-    </div>
-    <div class="visit">
-      <div class="visit__info">
-        {{{nap}}}
-        <div class="cta-pair">{{{directionsLink}}}{{{openMapLink}}}{{{requestLocation}}}</div>
-      </div>
-      {{{mapBox}}}
-    </div>
-  </div>
+<section class="gsec gsec--end gvisit">
+  <h2 class="gtitle"><span>{{visitTitle}}</span></h2>
+  {{{nap}}}
+  <div class="cta-pair">{{{directionsLink}}}{{{openMapLink}}}{{{requestLocation}}}</div>
+  <div class="map-wrap">{{{mapBox}}}</div>
 </section>

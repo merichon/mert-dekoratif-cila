@@ -8,7 +8,7 @@
     "wa_message": "Merhaba, ceviz masalarınıza benzer bir cila işi yaptırmak istiyorum."
   },
   {
-    "image": "mutfak-dolabi",
+    "image": "beyaz-lake-mutfak",
     "title": "Mutfak dolabı, beyaz lake",
     "finish": "İpek mat lake",
     "service": "lake-cila",
@@ -16,7 +16,7 @@
     "wa_message": "Merhaba, beyaz lake mutfak dolabınıza benzer bir iş yaptırmak istiyorum."
   },
   {
-    "image": "panjur-lake",
+    "image": "vizon-panjur-dolap",
     "title": "Panjur kapaklı dolap ve banyo dolabı",
     "finish": "İpek mat lake",
     "service": "lake-cila",
@@ -24,7 +24,7 @@
     "wa_message": "Merhaba, panjur kapaklı lake dolap işinize benzer bir iş yaptırmak istiyorum."
   },
   {
-    "image": "yesil-lake-konsol",
+    "image": "yesil-lake-tv-unitesi",
     "title": "Zeytin yeşili lake konsol, ceviz tabla",
     "finish": "Zeytin yeşili lake",
     "service": "ozel-renk-patina-varak",
@@ -39,5 +39,144 @@
     "service": "mobilya-boyama-yenileme",
     "alt": "Oymalı ahşap iskeletli klasik kanepe",
     "wa_message": "Merhaba, oymalı ahşap iskeletli klasik kanepe işinize benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "kemerli-lake-dolap",
+    "title": "Kemerli kapaklı lake dolap",
+    "service": "lake-cila",
+    "alt": "Kemerli kapaklı lake dolap",
+    "wa_message": "Merhaba, portföyünüzdeki \"Kemerli kapaklı lake dolap\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "beyaz-lake-gardirop",
+    "title": "Lake gardırop",
+    "service": "lake-cila",
+    "alt": "Beyaz lake gardırop kapakları",
+    "wa_message": "Merhaba, portföyünüzdeki \"Lake gardırop\" işine benzer bir iş yaptırmak istiyorum.",
+    "home": 4
+  },
+  {
+    "image": "isikli-duvar-konsolu",
+    "title": "Işıklı duvar konsolu",
+    "service": "lake-cila",
+    "alt": "Arkadan aydınlatmalı duvar konsolu, koyu lake",
+    "wa_message": "Merhaba, portföyünüzdeki \"Işıklı duvar konsolu\" işine benzer bir iş yaptırmak istiyorum.",
+    "home": 1
+  },
+  {
+    "image": "lake-banyo-dolabi",
+    "title": "Banyo dolabı",
+    "service": "lake-cila",
+    "alt": "Mat lake banyo dolabı ve lavabo",
+    "wa_message": "Merhaba, portföyünüzdeki \"Banyo dolabı\" işine benzer bir iş yaptırmak istiyorum.",
+    "home": 2
+  },
+  {
+    "image": "beyaz-mutfak-ahsap-tezgah",
+    "title": "Beyaz mutfak, ahşap tezgâh",
+    "service": "lake-cila",
+    "alt": "Beyaz mutfak, ahşap tezgâh",
+    "wa_message": "Merhaba, portföyünüzdeki \"Beyaz mutfak, ahşap tezgâh\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "beyaz-lake-kose-dolap",
+    "title": "Beyaz köşe gardırop",
+    "service": "lake-cila",
+    "alt": "Beyaz köşe gardırop",
+    "wa_message": "Merhaba, portföyünüzdeki \"Beyaz köşe gardırop\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "gri-lake-gardirop",
+    "title": "Gri lake gardırop",
+    "service": "lake-cila",
+    "alt": "Kemerli kapaklı gri lake gardırop",
+    "wa_message": "Merhaba, portföyünüzdeki \"Gri lake gardırop\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "high-gloss-ceviz-masa",
+    "title": "Ceviz masa, high gloss cila",
+    "service": "ahsap-cila-vernik",
+    "alt": "Ceviz masa, high gloss cila",
+    "wa_message": "Merhaba, portföyünüzdeki \"Ceviz masa, high gloss cila\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "kutuk-sehpa",
+    "title": "Kütük sehpa, parlak cila",
+    "service": "ahsap-cila-vernik",
+    "alt": "Parlak cilalı kütük sehpa",
+    "wa_message": "Merhaba, portföyünüzdeki \"Kütük sehpa, parlak cila\" işine benzer bir iş yaptırmak istiyorum.",
+    "home": 3
+  },
+  {
+    "image": "high-gloss-damarli-tabla",
+    "title": "Damarlı tabla, high gloss cila",
+    "service": "ahsap-cila-vernik",
+    "alt": "Damarlı tabla, high gloss cila",
+    "wa_message": "Merhaba, portföyünüzdeki \"Damarlı tabla, high gloss cila\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "ceviz-tabla-parlak",
+    "title": "Doğal kenarlı tabla, parlak cila",
+    "service": "ahsap-cila-vernik",
+    "alt": "Doğal kenarlı tabla, parlak cila",
+    "wa_message": "Merhaba, portföyünüzdeki \"Doğal kenarlı tabla, parlak cila\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "ahsap-masa-parlak",
+    "title": "Ahşap masa, parlak cila",
+    "service": "ahsap-cila-vernik",
+    "alt": "Ahşap masa, parlak cila",
+    "wa_message": "Merhaba, portföyünüzdeki \"Ahşap masa, parlak cila\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "yesil-lake-takim",
+    "title": "Yeşil lake takım",
+    "service": "mobilya-boyama-yenileme",
+    "alt": "Yeşil lake sehpa ve kutular",
+    "wa_message": "Merhaba, portföyünüzdeki \"Yeşil lake takım\" işine benzer bir iş yaptırmak istiyorum.",
+    "home": 5
+  },
+  {
+    "image": "klasik-berjer",
+    "title": "Klasik berjer, açık renk iskelet",
+    "service": "mobilya-boyama-yenileme",
+    "alt": "Açık renk oymalı iskeletli, yeşil kumaşlı klasik berjer",
+    "wa_message": "Merhaba, portföyünüzdeki \"Klasik berjer, açık renk iskelet\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "petrol-patina-konsol",
+    "title": "Petrol mavisi patinalı konsol",
+    "service": "ozel-renk-patina-varak",
+    "alt": "Petrol mavisi patinalı konsol",
+    "wa_message": "Merhaba, portföyünüzdeki \"Petrol mavisi patinalı konsol\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "patinali-sandalye",
+    "title": "Patinalı sandalyeler",
+    "service": "ozel-renk-patina-varak",
+    "alt": "Petrol mavisi patinalı sandalye iskeletleri",
+    "wa_message": "Merhaba, portföyünüzdeki \"Patinalı sandalyeler\" işine benzer bir iş yaptırmak istiyorum.",
+    "home": 6
+  },
+  {
+    "image": "petrol-patina-masa",
+    "title": "Petrol mavisi patinalı masa",
+    "service": "ozel-renk-patina-varak",
+    "alt": "Petrol mavisi patinalı masa",
+    "wa_message": "Merhaba, portföyünüzdeki \"Petrol mavisi patinalı masa\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "oymali-klasik-koltuk",
+    "title": "Oymalı klasik koltuk iskeleti",
+    "service": "ozel-renk-patina-varak",
+    "alt": "Oymalı, koyu tonlu klasik koltuk iskeleti",
+    "wa_message": "Merhaba, portföyünüzdeki \"Oymalı klasik koltuk iskeleti\" işine benzer bir iş yaptırmak istiyorum."
+  },
+  {
+    "image": "siyah-sandalye-iskeleti",
+    "title": "Siyah sandalye iskeletleri",
+    "service": "ozel-renk-patina-varak",
+    "alt": "Siyah sandalye iskeletleri",
+    "wa_message": "Merhaba, portföyünüzdeki \"Siyah sandalye iskeletleri\" işine benzer bir iş yaptırmak istiyorum."
   }
 ]

@@ -6,8 +6,10 @@ description: Klasik mobilyada el işi patina gölgelendirme, varak ve istediğin
 h1: Özel renk, patina ve varak
 lede: İstediğiniz tonu hazırlıyor, klasik mobilyalarda el işi patina gölgesi ve varak uyguluyoruz. Atölyemiz Buca'da.
 wa_message: Merhaba, mobilyam için özel renk, patina ya da varak hakkında bilgi almak istiyorum. Fotoğrafını göndereceğim.
-image: yesil-lake-konsol
-image_alt: Boya kabininde zeytin yeşili lake konsol, üstünde ceviz tabla
+image: petrol-patina-konsol
+image_alt: Petrol mavisi patinalı klasik konsol
+tile_title: Özel renk, patina ve varak
+tile_text: Belirli bir ton ya da antik görünüm istiyorsanız.
 order: 6
 ---
 ## Nerelere uygulanır
@@ -47,20 +49,22 @@ Elinizdeki örneğe yakın bir ton çıkarmaya çalışırız. Birebir aynısın
 
 ### Kumaşlı mobilyalara yapılır mı?
 
-[DOLDUR: yalnızca ahşap kısımlar mı yapılıyor, döşeme işi var mı]
+Evet. Patina ve varak ahşap kısımlara uygulanır; kumaş değişimi ve döşeme işini de üstleniyoruz.
 
 ### Ne kadar sürer?
 
-İşin büyüklüğüne ve detayına göre değişir. Fotoğrafa bakınca kaç gün süreceğini de söyleriz.
-
-[DOLDUR: ortalama teslim süresi]
+Çoğu işi 15 ile 20 iş günü içinde teslim ediyoruz. Kesin süreyi eşyanın büyüklüğüne ve eski katın durumuna göre, fotoğrafa bakınca söyleriz.
 
 ### Ne kadar tutar?
 
 Fiyat işin ölçüsüne ve detayına bağlı. Yanlış rakam vermemek için fotoğrafa bakmadan fiyat söylemiyoruz.
 
+### İşten sonra bir sorun çıkarsa?
+
+Bize haber verin, gelip bakarız. Bizden kaynaklanan bir kusur varsa ücretsiz düzeltiriz.
+
 ### Evime gelip yapıyor musunuz?
 
-[DOLDUR: yerinde uygulama veya nakliye yapılıyor mu?]
+Hayır, boyamayı evde yapmıyoruz. Eşyayı evinizden söküp alıyor, Buca'daki atölyemizde boyuyor, bitince geri getirip takıyoruz. Evinizde toz ve boya kokusu olmaz.
 
-Boyamayı Buca'daki atölyemizde yapıyoruz. Evinizde toz ve boya kokusu olmaz. Eşyanın atölyeye nasıl geleceğini WhatsApp'ta birlikte konuşuruz.
+[DOLDUR: teslimat bölgesi ve ücreti]

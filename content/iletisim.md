@@ -19,9 +19,8 @@ Seyhan Mah. 641/1 Sk. No: 36, Buca / İzmir
 
 ## Çalışma saatleri
 
-Pazartesi'den Cumartesi'ye 08:30 ile 19:30 arası.
+Hafta içi 08:30 ile 19:30, cumartesi 08:30 ile 14:00 arası. Pazar kapalıyız.
 
-[DOLDUR: Pazar günü kapalı mı, randevuyla mı]
 
 ## Yol tarifi
 

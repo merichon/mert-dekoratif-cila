@@ -11,15 +11,17 @@ order: 8
 ---
 ## Ne yapıyoruz
 
-Mobilyaya cila, lake ve boya uyguluyoruz. Dört alanda çalışıyoruz: [lake cila](/hizmetler/lake-cila/), [ahşap cila ve vernik](/hizmetler/ahsap-cila-vernik/), [mobilya boyama ve yenileme](/hizmetler/mobilya-boyama-yenileme/), [özel renk, patina ve varak](/hizmetler/ozel-renk-patina-varak/).
+Mobilyaya cila, lake ve boya uyguluyoruz. Beş alanda çalışıyoruz: [lake cila](/hizmetler/lake-cila/), [ahşap cila ve vernik](/hizmetler/ahsap-cila-vernik/), [mobilya boyama ve yenileme](/hizmetler/mobilya-boyama-yenileme/), [özel renk, patina ve varak](/hizmetler/ozel-renk-patina-varak/), [ölçüye göre mobilya](/hizmetler/olcuye-gore-mobilya/).
 
 ## Atölye
 
 Atölyede boya kabini var. Ceviz masalar, lake dolap kapakları ve konsollar bu kabinde kuruyor. [Portföyde](/portfolyo/) görebilirsiniz.
 
-Seyhan Mah. 641/1 Sk. No: 36, Buca / İzmir. Pazartesi'den Cumartesi'ye 08:30 ile 19:30 arası açığız. Gelmeden önce arayın, işi yerinde birlikte konuşalım.
+Seyhan Mah. 641/1 Sk. No: 36, Buca / İzmir. Hafta içi 08:30 ile 19:30, cumartesi 08:30 ile 14:00 arası açığız. Gelmeden önce arayın, işi yerinde birlikte konuşalım.
 
 ## Hikâye
+
+Mimar, iç mimar ve mobilyacıların proje işlerini de alıyoruz. İzmir dışından gelen işlerde nakliyeyi birlikte konuşuruz.
 
 [DOLDUR: atölyenin hikâyesi, usta adı ve nasıl kurulduğu]
 
